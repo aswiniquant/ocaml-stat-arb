@@ -5,6 +5,8 @@
 - **Johansen VECM**: Builds cross-covariance matrices from $\Delta Z_t$ and $Z_{t-1}$, applies SPD jitter fallbacks, computes generalized symmetric eigenpairs ($V^\top B V = I$), evaluates trace and max-eigenvalue statistics against Osterwald-Lenum 5% critical values, and applies Phillips normalization for hedge weights.
 - **Exact OU MLE**: Estimates discrete AR(1) slope $\hat{\phi}$ and rejects non-mean-reverting or explosive sub-windows ($\hat{\phi} \le 0$ or $\hat{\phi} \ge 1$) with `Error "non-stationary window"` instead of propagating `nan`.
 
+---
+
 ## 2. Leung–Li Optimal Stopping (`lib/optimal_stopping.ml`)
 For an Ornstein–Uhlenbeck spread $dX_t = \mu(\theta - X_t)\,dt + \sigma\,dW_t$, discount rate $r > 0$, and per-leg transaction cost $c \ge 0$:
 - **Log-peak-shifted quadrature**: Evaluates $F(x)$, $G(x)$, and derivatives via $u = e^s$ composite 8-point Gauss–Legendre quadrature, keeping log-domain ratio scaling so large $|x - \theta|$ does not overflow or underflow.
@@ -13,7 +15,12 @@ For an Ornstein–Uhlenbeck spread $dX_t = \mu(\theta - X_t)\,dt + \sigma\,dW_t$
 - **Symmetric short bounds**: Reflects around $\theta$ so $b_{\text{short}}^* = 2\theta - d^*$ and $d_{\text{short}}^* = 2\theta - b^*$.
 - **Infeasibility guard**: Returns `Error` from `solve_boundaries` when no valid bracket/root exists (including underflowed/degenerate cost regimes), keeping `backtest.ml` `Flat`.
 
+---
+
 ## 3. Causal Walk-Forward Controls (`lib/backtest.ml`)
 - Rolling windows strictly slice `[t - window, t - 1]`, verified by the prefix-invariance test in `test/test_stat_arb.ml`.
 - **ADF regime gate**: `Leung_li_gated` requires the univariate ADF statistic to clear the 10% threshold (asymptotic MacKinnon $t_\rho < -2.57$; exact finite-sample `res.crit_10pct` is checked at runtime), throttling entries during drift/volatility breaks and explaining the lower `AvgTrades` in `docs/BENCHMARKS.md`.
 - Marks existing positions to market across `[t - 1, t]`, charges round-trip costs on closes, and tracks net PnL, Sharpe, max drawdown, turnover, win rate, and average holding period.
+
+---
+
