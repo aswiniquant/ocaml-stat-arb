@@ -24,6 +24,8 @@ opam exec -- dune exec ocaml-stat-arb -- --trials 100 --window 100 --seed 42
 
 </details>
 
+---
+
 ## Architecture
 - `lib/types.mli` / `lib/types.ml`: Core OU, boundary, execution, trade, and backtest metric types.
 - `lib/linalg.mli` / `lib/linalg.ml`: Jittered Cholesky, Jacobi eigensolver (`max_iter = 500`), ridge OLS, and generalized symmetric eigensolver.
