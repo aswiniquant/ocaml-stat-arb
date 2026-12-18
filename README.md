@@ -5,6 +5,25 @@ Cross-asset statistical arbitrage, Johansen cointegration, and Leung–Li (2015)
 
 ---
 
+![Spread and Leung-Li Optimal Boundaries](docs/assets/stat_arb_boundaries.png)
+
+| Regime (`trials=100`, `n=400`) | Strategy | Net PnL | Sharpe | MaxDD | AvgTrades |
+| --- | --- | --- | --- | --- | --- |
+| Stationary OU | ADF-gated Leung-Li | `0.086` | `0.35` | `0.111` | `1.00` |
+| Stationary OU | Unfiltered Leung-Li | `0.183` | `2.38` | — | `5.18` |
+| Structural Break | ADF-gated Leung-Li | `-0.044` | `0.160` | — | `0.61` |
+| Structural Break | Unfiltered Leung-Li | `0.293` | `0.639` | — | `7.52` |
+
+<details>
+<summary>CLI &amp; verification snapshot</summary>
+
+```text
+opam exec -- dune runtest
+opam exec -- dune exec ocaml-stat-arb -- --trials 100 --window 100 --seed 42
+```
+
+</details>
+
 ## Architecture
 - `lib/types.mli` / `lib/types.ml`: Core OU, boundary, execution, trade, and backtest metric types.
 - `lib/linalg.mli` / `lib/linalg.ml`: Jittered Cholesky, Jacobi eigensolver (`max_iter = 500`), ridge OLS, and generalized symmetric eigensolver.
