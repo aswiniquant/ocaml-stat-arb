@@ -15,4 +15,5 @@ For an Ornstein–Uhlenbeck spread $dX_t = \mu(\theta - X_t)\,dt + \sigma\,dW_t$
 
 ## 3. Causal Walk-Forward Controls (`lib/backtest.ml`)
 - Rolling windows strictly slice `[t - window, t - 1]`, verified by the prefix-invariance test in `test/test_stat_arb.ml`.
+- **ADF regime gate**: `Leung_li_gated` requires the univariate ADF statistic to clear the 10% threshold (asymptotic MacKinnon $t_\rho < -2.57$; exact finite-sample `res.crit_10pct` is checked at runtime), throttling entries during drift/volatility breaks and explaining the lower `AvgTrades` in `docs/BENCHMARKS.md`.
 - Marks existing positions to market across `[t - 1, t]`, charges round-trip costs on closes, and tracks net PnL, Sharpe, max drawdown, turnover, win rate, and average holding period.
