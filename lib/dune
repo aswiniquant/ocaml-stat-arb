@@ -1,0 +1,4 @@
+(library
+ (name stat_arb)
+ (public_name ocaml_stat_arb.stat_arb)
+ (modules types linalg coint optimal_stopping backtest))
